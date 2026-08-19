@@ -51,15 +51,19 @@ export function appliesToSiteType(criterion, siteType) {
 
 /** Does a criterion apply given the selected component set? */
 export function appliesToComponents(criterion, selectedComponents) {
-  return criterion.components.some(
-    (c) => selectedComponents.includes(c) || ALWAYS_COMPONENTS.includes(c),
+  const comps = Array.isArray(criterion?.components) ? criterion.components : [];
+  const selected = Array.isArray(selectedComponents) ? selectedComponents : [];
+  return comps.some(
+    (c) => selected.includes(c) || ALWAYS_COMPONENTS.includes(c),
   );
 }
 
 /** Is this criterion's level within the requested compliance level? */
 export function withinLevel(criterion, level) {
-  const wanted = LEVELS.slice(0, LEVELS.indexOf(level) + 1);
-  return wanted.includes(criterion.level);
+  // Unknown level → treat as the full A+AA target rather than excluding all.
+  const idx = LEVELS.indexOf(level);
+  const wanted = idx === -1 ? [...LEVELS] : LEVELS.slice(0, idx + 1);
+  return wanted.includes(criterion?.level);
 }
 
 /**
@@ -68,6 +72,11 @@ export function withinLevel(criterion, level) {
  * Always-on components are merged in automatically.
  */
 export function normalizeProfile(profile = {}) {
+  // Tolerate null / primitives / arrays — any non-plain-object collapses to
+  // defaults rather than throwing on property access.
+  if (profile == null || typeof profile !== 'object' || Array.isArray(profile)) {
+    profile = {};
+  }
   const siteType = SITE_TYPE_IDS.has(profile.siteType)
     ? profile.siteType
     : SITE_TYPES[0].id;
