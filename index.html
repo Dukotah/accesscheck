@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AccessCheck — WCAG 2.2 Checklist Builder for Your Project</title>
+  <meta name="description" content="Build a focused, filterable WCAG 2.2 accessibility checklist. Pick your site type, tick the components you use, choose Level A or AA, and export CSV or Markdown. Free, no signup, runs in your browser.">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <h1>Access<span class="tag">Check</span></h1>
+      <p>Select your site type, tick which components you have, and choose your compliance level — get a focused, filterable WCAG&nbsp;2.2 checklist for exactly your project, not a 78-item wall of jargon.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Step 1 -->
+    <section class="step" aria-labelledby="s1-h">
+      <h2 id="s1-h"><span class="num" aria-hidden="true">1</span> What kind of site is this?</h2>
+      <p class="hint">Scopes in the criteria that matter most for your context (e.g. checkout, public sector).</p>
+      <div class="chips" id="site-types" role="radiogroup" aria-label="Site type"></div>
+    </section>
+
+    <!-- Step 2 -->
+    <section class="step" aria-labelledby="s2-h">
+      <h2 id="s2-h"><span class="num" aria-hidden="true">2</span> Which components do you have?</h2>
+      <p class="hint">Tick everything your pages contain. Baseline items (text, keyboard, color) are always included.</p>
+      <div class="chips" id="components" aria-label="Components in your project"></div>
+    </section>
+
+    <!-- Step 3 -->
+    <section class="step" aria-labelledby="s3-h">
+      <h2 id="s3-h"><span class="num" aria-hidden="true">3</span> Target compliance level</h2>
+      <p class="hint">Level AA is the target for the US ADA and the EU European Accessibility Act.</p>
+      <div class="levels" id="levels" role="radiogroup" aria-label="Compliance level"></div>
+    </section>
+
+    <!-- Results -->
+    <section class="step" aria-labelledby="res-h">
+      <h2 id="res-h"><span class="num" aria-hidden="true">✓</span> Your checklist</h2>
+
+      <div class="toolbar">
+        <div class="filters">
+          <label for="search" class="visually-hidden">Search criteria</label>
+          <input type="search" id="search" placeholder="Search criteria…" autocomplete="off">
+          <label for="level-filter" class="visually-hidden">Filter by level</label>
+          <select id="level-filter" aria-label="Filter by level">
+            <option value="all">All levels</option>
+            <option value="A">Level A only</option>
+            <option value="AA">Level AA only</option>
+          </select>
+        </div>
+        <div class="actions">
+          <button class="btn ghost" id="copy-md" type="button">Copy Markdown</button>
+          <button class="btn ghost" id="download-md" type="button">Download .md</button>
+          <button class="btn" id="download-csv" type="button">Download CSV</button>
+        </div>
+      </div>
+
+      <div class="summary" id="summary" aria-live="polite"></div>
+      <div id="results"></div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <p>AccessCheck is a free, open-source tool. It runs entirely in your browser — nothing is uploaded. Based on the <a href="https://www.w3.org/TR/WCAG22/" rel="noopener">W3C WCAG&nbsp;2.2</a> Level A &amp; AA success criteria. This is guidance, not legal advice.</p>
+      <p>MIT licensed · <a href="https://github.com/Dukotah/accesscheck" rel="noopener">Source on GitHub</a></p>
+    </div>
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
